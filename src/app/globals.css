@@ -250,3 +250,11 @@ html[data-motion="off"] *::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* Phone responsive safety (StageLink-style: lighter, no horizontal overflow) */
+html, body { overflow-x: clip; }
+img, video, canvas { max-width: 100%; }
+@media (max-width: 640px) {
+  section { padding-left: 1rem; padding-right: 1rem; }
+  h1, h2 { overflow-wrap: break-word; }
+}
