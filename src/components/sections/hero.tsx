@@ -28,11 +28,11 @@ const HeroSection = () => {
             "h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
             "col-span-1",
             "flex flex-col justify-start md:justify-center items-center md:items-start",
-            "pt-28 sm:pb-16 md:p-20 lg:p-24 xl:p-28"
+            "px-6 pt-24 sm:pb-16 md:p-20 lg:p-24 xl:p-28"
           )}
         >
           {!isLoading && (
-            <div className="flex flex-col">
+            <div className="flex w-full max-w-md flex-col md:max-w-none">
               <div>
                 <BlurIn delay={0.7}>
                   <p
@@ -52,7 +52,7 @@ const HeroSection = () => {
                       <h1
                         className={cn(
                           "-ml-[6px] leading-none text-transparent text-slate-800 text-left",
-                          "font-bold text-5xl sm:text-7xl lg:text-8xl xl:text-9xl",
+                          "font-bold text-[13.5vw] leading-[0.95] sm:text-7xl lg:text-8xl xl:text-9xl",
                           "cursor-default text-edge-outline font-display "
                         )}
                       >
@@ -81,7 +81,7 @@ const HeroSection = () => {
                   </p>
                 </BlurIn>
               </div>
-              <div className="mt-8 flex flex-col gap-3 w-fit">
+              <div className="mt-8 flex w-full flex-col gap-3 md:w-fit">
                 <Link
                   href={"/resume"}
                   className="flex-1"
@@ -93,7 +93,7 @@ const HeroSection = () => {
                     </Button>
                   </BoxReveal>
                 </Link>
-                <div className="md:self-start flex gap-3">
+                <div className="flex flex-wrap gap-2 md:self-start md:gap-3">
                   <Tooltip delayDuration={300}>
                     <TooltipTrigger asChild>
                       <Link href={"#contact"}>
@@ -109,7 +109,7 @@ const HeroSection = () => {
                       <p>pls 🥹 🙏</p>
                     </TooltipContent>
                   </Tooltip>
-                  <div className="flex items-center h-full gap-2">
+                  <div className="flex flex-wrap items-center h-full gap-2">
                     <Link
                       href={config.social.instagram}
                       target="_blank"

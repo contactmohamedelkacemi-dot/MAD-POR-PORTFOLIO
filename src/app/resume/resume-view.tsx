@@ -39,7 +39,7 @@ export default function ResumeView() {
           <a
             href={RESUME_PATH}
             download="Mohamed_El_Kacemi_Resume.pdf"
-            className="relative z-50 inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black shadow hover:bg-zinc-200"
+            className="relative z-50 hidden cursor-pointer md:inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black shadow hover:bg-zinc-200"
           >
             <Download className="h-4 w-4" />
             Download PDF
