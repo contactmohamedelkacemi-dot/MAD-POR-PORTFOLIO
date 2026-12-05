@@ -51,6 +51,7 @@ export const metadata: Metadata = {
     description: config.description.short,
     images: [config.ogImg],
   },
+  icons: { icon: [{ url: "/icon.png?v=11", type: "image/png" }], apple: [{ url: "/icon.png?v=11" }] },
   robots: {
     index: true,
     follow: true,
