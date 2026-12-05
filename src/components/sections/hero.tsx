@@ -32,7 +32,7 @@ const HeroSection = () => {
           )}
         >
           {!isLoading && (
-            <div className="flex w-full max-w-md flex-col md:max-w-none">
+            <div className="flex w-full max-w-md flex-col md:w-auto md:max-w-none">
               <div>
                 <BlurIn delay={0.7}>
                   <p
@@ -52,7 +52,7 @@ const HeroSection = () => {
                       <h1
                         className={cn(
                           "-ml-[6px] leading-none text-transparent text-slate-800 text-left",
-                          "font-bold text-[13.5vw] leading-[0.95] sm:text-7xl lg:text-8xl xl:text-9xl",
+                          "font-bold text-[13.5vw] leading-[0.95] sm:text-7xl lg:text-7xl xl:text-8xl md:whitespace-nowrap",
                           "cursor-default text-edge-outline font-display "
                         )}
                       >
@@ -93,7 +93,7 @@ const HeroSection = () => {
                     </Button>
                   </BoxReveal>
                 </Link>
-                <div className="flex flex-wrap gap-2 md:self-start md:gap-3">
+                <div className="mt-10 flex flex-wrap gap-3 md:mt-0 md:self-start">
                   <Tooltip delayDuration={300}>
                     <TooltipTrigger asChild>
                       <Link href={"#contact"}>
@@ -114,7 +114,7 @@ const HeroSection = () => {
                       href={config.social.instagram}
                       target="_blank"
                     >
-                      <Button variant={"outline"}>
+                      <Button variant={"outline"} className="h-12 w-12 md:h-10 md:w-auto">
                         <SiInstagram size={24} />
                       </Button>
                     </Link>
@@ -123,7 +123,7 @@ const HeroSection = () => {
                       target="_blank"
                       className="cursor-can-hover"
                     >
-                      <Button variant={"outline"}>
+                      <Button variant={"outline"} className="h-12 w-12 md:h-10 md:w-auto">
                         <SiGithub size={24} />
                       </Button>
                     </Link>
@@ -132,7 +132,7 @@ const HeroSection = () => {
                       target="_blank"
                       className="cursor-can-hover"
                     >
-                      <Button variant={"outline"}>
+                      <Button variant={"outline"} className="h-12 w-12 md:h-10 md:w-auto">
                         <LinkedinIcon size={24} />
                       </Button>
                     </Link>
@@ -141,7 +141,7 @@ const HeroSection = () => {
                       target="_blank"
                       className="cursor-can-hover"
                     >
-                      <Button variant={"outline"}>
+                      <Button variant={"outline"} className="h-12 w-12 md:h-10 md:w-auto">
                         <SiX size={24} />
                       </Button>
                     </Link>
@@ -150,7 +150,7 @@ const HeroSection = () => {
                       target="_blank"
                       className="cursor-can-hover"
                     >
-                      <Button variant={"outline"}>
+                      <Button variant={"outline"} className="h-12 w-12 md:h-10 md:w-auto">
                         <SiDiscord size={24} />
                       </Button>
                     </Link>
