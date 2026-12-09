@@ -321,7 +321,7 @@ export const StockDemo = () => {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Rechercher un produit, un SKU…"
-                  className="w-full bg-background border border-border rounded-lg pl-9 pr-3 py-2 text-sm outline-none focus:border-indigo-500"
+                  className="w-full bg-background border border-border rounded-lg pl-9 pr-3 py-2 min-h-11 text-base outline-none focus:border-indigo-500"
                 />
               </div>
               <div className="space-y-2">
@@ -363,8 +363,8 @@ export const StockDemo = () => {
                 )}
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Nouveau produit…" className="flex-1 min-w-[140px] bg-background border border-border rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500" />
-                <input value={newQty} onChange={(e) => setNewQty(e.target.value.replace(/[^0-9]/g, ""))} placeholder="Qté" inputMode="numeric" className="w-20 bg-background border border-border rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500" />
+                <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Nouveau produit…" className="flex-1 min-w-[140px] bg-background border border-border rounded-lg px-3 py-2 min-h-11 text-base outline-none focus:border-indigo-500" />
+                <input value={newQty} onChange={(e) => setNewQty(e.target.value.replace(/[^0-9]/g, ""))} placeholder="Qté" inputMode="numeric" className="w-20 bg-background border border-border rounded-lg px-3 py-2 min-h-11 text-base outline-none focus:border-indigo-500" />
                 <button type="button" onClick={addProduct} className="inline-flex items-center gap-2 bg-indigo-600 text-white text-xs font-medium px-4 py-2 rounded-full hover:bg-indigo-600/80 transition-colors">
                   <Plus className="w-4 h-4" /> Ajouter
                 </button>
@@ -497,7 +497,7 @@ export const StageLinkDemo = () => {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Rechercher une offre, une technologie, une ville…"
-                className="w-full bg-background border border-border rounded-lg pl-9 pr-3 py-2 text-sm outline-none focus:border-teal-500"
+                className="w-full bg-background border border-border rounded-lg pl-9 pr-3 py-2 min-h-11 text-base outline-none focus:border-teal-500"
               />
             </div>
           </div>

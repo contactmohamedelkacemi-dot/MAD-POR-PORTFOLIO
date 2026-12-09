@@ -156,8 +156,8 @@ body > canvas {
   --slider-ctrl: hsl(var(--foreground));
 }
 .portfolio-slider .splide__arrow {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   background: hsl(var(--background) / 0.72);
   border: 1px solid hsl(var(--border));
   border-radius: 9999px;
@@ -254,6 +254,8 @@ html[data-motion="off"] *::after {
 /* Phone responsive safety (StageLink-style: lighter, no horizontal overflow) */
 html, body { overflow-x: clip; }
 img, video, canvas { max-width: 100%; }
+/* iOS Safari zooms into form controls under 16px — keep every input at 16px+. */
+input, textarea, select { font-size: max(16px, 1em); }
 @media (max-width: 640px) {
   section { padding-left: 1rem; padding-right: 1rem; }
   h1, h2 { overflow-wrap: break-word; }

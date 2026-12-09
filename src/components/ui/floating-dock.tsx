@@ -68,7 +68,7 @@ const FloatingDockMobile = ({
               >
                 <div
                   key={item.title}
-                  className="h-10 w-10 rounded-full bg-secondary flex items-center justify-center"
+                  className="h-11 w-11 rounded-full bg-secondary flex items-center justify-center"
                 >
                   <div className="h-4 w-4">{item.icon}</div>
                 </div>

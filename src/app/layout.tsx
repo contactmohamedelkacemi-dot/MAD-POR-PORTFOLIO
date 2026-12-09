@@ -24,7 +24,7 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
-  // pins every relative/OG url to the .dev origin so nothing canonicalises back to .site
+  // pins every relative/OG url to the deployed origin (config.site)
   metadataBase: new URL(config.site),
   alternates: { canonical: "./" },
   title: config.title,
@@ -32,6 +32,8 @@ export const metadata: Metadata = {
   keywords: config.keywords,
   authors: [{ name: config.author }],
   openGraph: {
+    siteName: "Mohamed El Kacemi",
+    locale: "en_US",
     title: config.title,
     description: config.description.short,
     url: config.site,
@@ -74,6 +76,40 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": `${config.site}/#website`,
+                  url: config.site,
+                  name: "Mohamed El Kacemi",
+                  description: config.description.short,
+                  publisher: { "@id": `${config.site}/#person` },
+                },
+                {
+                  "@type": "Person",
+                  "@id": `${config.site}/#person`,
+                  name: config.author,
+                  alternateName: "Mad",
+                  url: config.site,
+                  email: config.email,
+                  jobTitle: "Full-Stack Web Developer",
+                  description: config.description.short,
+                  sameAs: [
+                    config.social.linkedin,
+                    config.social.github,
+                    config.social.twitter,
+                    config.social.instagram,
+                  ],
+                },
+              ],
+            }),
+          }}
+        />
         <Providers>
           <SiteFrame githubStars={<GitHubStars className="mr-4" />}>
             {children}

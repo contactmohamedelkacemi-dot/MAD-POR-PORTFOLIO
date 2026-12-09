@@ -27,12 +27,12 @@ const spring = { type: "spring", stiffness: 320, damping: 30 } as const;
 const Frame = ({
   image,
   onZoom,
-  priority,
+  loading = "lazy",
   onImageLoad,
 }: {
   image: string;
   onZoom: () => void;
-  priority?: boolean;
+  loading?: "lazy" | "eager";
   onImageLoad?: () => void;
 }) => (
   <motion.button
@@ -51,7 +51,8 @@ const Frame = ({
       alt="Project screenshot"
       width={1600}
       height={1000}
-      priority={priority}
+      loading={loading}
+      decoding="async"
       onLoad={onImageLoad}
       sizes="(max-width: 768px) 100vw, 720px"
       className="block h-auto w-full"
@@ -131,7 +132,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
               <SplideSlide key={image}>
                 <Frame
                   image={image}
-                  priority={idx === 0}
+                  loading="lazy"
                   onZoom={() => setSelectedIndex(idx)}
                   onImageLoad={remeasure}
                 />
@@ -160,7 +161,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
         </Splide>
       ) : (
         <div className="my-2">
-          <Frame image={images[0]} priority onZoom={() => setSelectedIndex(0)} />
+          <Frame image={images[0]} onZoom={() => setSelectedIndex(0)} />
         </div>
       )}
 
@@ -190,7 +191,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
                     alt="Project screenshot"
                     width={1920}
                     height={1200}
-                    className="h-auto max-h-[88vh] w-auto max-w-full rounded-xl ring-1 ring-white/10 shadow-2xl"
+                    className="h-auto max-h-[88dvh] w-auto max-w-full rounded-xl ring-1 ring-white/10 shadow-2xl"
                   />
                 )}
               </motion.div>
@@ -205,7 +206,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
                     e.stopPropagation();
                     step(-1);
                   }}
-                  className="absolute left-2 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md transition-transform hover:scale-105 active:scale-95 sm:left-4"
+                  className="absolute left-2 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md transition-transform hover:scale-105 active:scale-95 sm:left-4"
                 >
                   <ChevronLeft className="h-5 w-5" strokeWidth={2} />
                 </button>
@@ -216,7 +217,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
                     e.stopPropagation();
                     step(1);
                   }}
-                  className="absolute right-2 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md transition-transform hover:scale-105 active:scale-95 sm:right-4"
+                  className="absolute right-2 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md transition-transform hover:scale-105 active:scale-95 sm:right-4"
                 >
                   <ChevronRight className="h-5 w-5" strokeWidth={2} />
                 </button>
