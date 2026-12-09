@@ -40,9 +40,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: config.ogImg,
-        width: 800,
-        height: 600,
-        alt: "Portfolio preview",
+        width: 1200,
+        height: 630,
+        alt: "Mohamed El Kacemi — Junior Full Stack Developer",
       },
     ],
     type: "website",

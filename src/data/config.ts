@@ -35,7 +35,7 @@ const config = {
   githubRepo: "",
 
   get ogImg() {
-    return this.site + "/assets/seo/og-image.png";
+    return this.site + "/assets/seo/og-image-v2.png";
   },
   social: {
     twitter: "https://x.com/med_elka00",
