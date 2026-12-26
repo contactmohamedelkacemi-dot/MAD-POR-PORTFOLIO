@@ -1,5 +1,7 @@
 # MAD / Press
 
+Contact delivery uses the server-only `BREVO_API_KEY` environment variable in production.
+
 A new editorial portfolio for Mohamed El Kacemi. Built with Next.js App Router, React, TypeScript, and Tailwind CSS. The site is statically rendered and uses no 3D or animation library.
 
 ## Run
