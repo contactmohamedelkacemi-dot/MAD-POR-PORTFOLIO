@@ -5,11 +5,13 @@ import { site } from "@/data/site";
 
 export default function ContactForm() {
   const [status, setStatus] = useState("");
+  const [fallback, setFallback] = useState(false);
   const [sending, setSending] = useState(false);
   const readyAt = useRef(0);
   useEffect(() => { readyAt.current = Date.now() + 2000; }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
+    if (fallback) return;
     event.preventDefault();
     const form = event.currentTarget;
     const values = new FormData(form);
@@ -36,6 +38,10 @@ export default function ContactForm() {
       });
       const result = await response.json();
       if (!response.ok || ![true, "true"].includes(result.success)) throw new Error("Submission failed");
+      if (/activat/i.test(result.message || "")) {
+        setStatus("This contact form is awaiting inbox activation. Please email " + site.email + " directly for now.");
+        return;
+      }
       readyAt.current = Date.now() + 30000;
       form.reset();
       setStatus("Thanks! Your message was submitted.");
@@ -46,7 +52,8 @@ export default function ContactForm() {
     }
   }
 
-  return <form className="contact-form" onSubmit={submit} method="post">
+  return <form className="contact-form" onSubmit={submit} action={"https://formsubmit.co/" + site.email} method="post">
+    <input type="hidden" name="_subject" value="Portfolio contact" />
     <div hidden><input name="_honey" tabIndex={-1} autoComplete="off" aria-label="Leave blank" /></div>
     <div className="form-row">
       <label>YOUR NAME<input name="name" required minLength={2} autoComplete="name" readOnly={sending} placeholder="Your full name" /></label>
