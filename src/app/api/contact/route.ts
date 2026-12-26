@@ -15,7 +15,7 @@ export async function POST(request: Request) {
       typeof message !== "string" || message.trim().length < 10 || message.length > 8000) return fail("Enter a valid name, email and message of 10–8000 characters.");
   try {
     const response = await fetch("https://formsubmit.co/ajax/" + site.email, {
-      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", Referer: site.url + "/", Origin: site.url, "User-Agent": "MadPortfolio/1.0" },
       body: JSON.stringify({ name: name.trim(), email, message: message.trim(), _subject: "Portfolio contact — " + name.trim(), _template: "table" }),
       signal: AbortSignal.timeout(35000),
     });
