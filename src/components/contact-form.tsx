@@ -5,13 +5,11 @@ import { site } from "@/data/site";
 
 export default function ContactForm() {
   const [status, setStatus] = useState("");
-  const [fallback, setFallback] = useState(false);
   const [sending, setSending] = useState(false);
   const readyAt = useRef(0);
   useEffect(() => { readyAt.current = Date.now() + 2000; }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
-    if (fallback) return;
     event.preventDefault();
     const form = event.currentTarget;
     const values = new FormData(form);
@@ -30,14 +28,14 @@ export default function ContactForm() {
     setStatus("");
     setSending(true);
     try {
-      const response = await fetch("https://formsubmit.co/ajax/" + site.email, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ name, email, message, _subject: "Portfolio contact — " + name, _template: "table", _honey: "" }),
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(45000),
       });
       const result = await response.json();
-      if (!response.ok || ![true, "true"].includes(result.success)) throw new Error("Submission failed");
+      if (!response.ok || ![true, "true"].includes(result.success)) throw new Error(result.message || "Submission failed");
       if (/activat/i.test(result.message || "")) {
         setStatus("This contact form is awaiting inbox activation. Please email " + site.email + " directly for now.");
         return;
@@ -45,8 +43,8 @@ export default function ContactForm() {
       readyAt.current = Date.now() + 30000;
       form.reset();
       setStatus("Thanks! Your message was submitted.");
-    } catch {
-      setStatus("I couldn’t confirm delivery. Please retry or email " + site.email + " directly.");
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Please retry or email " + site.email + " directly.");
     } finally {
       setSending(false);
     }
