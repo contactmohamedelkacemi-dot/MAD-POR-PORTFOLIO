@@ -1,0 +1,39 @@
+.poster .cover{display:flex;flex-direction:column;min-height:100svh;padding-top:118px}
+.poster .hero-signal{mask-image:linear-gradient(transparent 8%,#0004 35%,black 55%,black 69%,transparent 85%)}
+.poster .hero-signal svg{left:-10%;width:120%;top:34%;height:48%}
+.poster .byline,.poster .cover-copy{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.poster h1{font-size:min(10.6vw,176px);font-weight:700;letter-spacing:-.085em;line-height:1;margin:4vh 0 0;white-space:nowrap}
+.poster h1 i,.poster h2 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.075em;font-style:italic}
+.poster h1 span,.poster sup,.poster summary:after,.poster summary:hover{color:var(--accent)}
+.poster .cover-copy{margin-top:auto;padding:clamp(210px,35svh,600px) 0 32px}
+.poster .cover-copy p{max-width:31ch;font-size:clamp(18px,1.8vw,30px);letter-spacing:-.04em;line-height:1.2}
+.poster .action{border-radius:40px}
+.poster #work-title{font-size:clamp(38px,7vw,122px);letter-spacing:-.065em;font-weight:bold;margin-bottom:42px}
+.poster sup{font:16px monospace;vertical-align:super}
+.poster .case{margin:0;padding:0;border-top:1px solid var(--line)}
+.poster .case:last-child{border-bottom:1px solid var(--line)}
+.poster summary{cursor:pointer;display:flex;align-items:center;gap:3vw;padding:25px 0;font-size:clamp(30px,4vw,78px);letter-spacing:-.065em}
+.poster summary small{margin-left:auto}
+.poster summary:after{content:"+"}
+.poster details[open] summary:after{content:"−"}
+.poster .spread{display:grid;grid-template-columns:60% 1fr;gap:5%;padding-bottom:52px;animation:arrive .4s both}
+.poster .spread p{font-size:clamp(17px,1.5vw,26px);line-height:1.4;margin-bottom:18px;letter-spacing:-.025em}
+.poster .spread p:first-child{color:var(--muted)}
+.poster .spread li{padding:10px 0;border-top:1px solid var(--line)}
+.poster .spread .tags{margin-top:24px}
+.poster .channels button[aria-pressed=true]{font-style:italic}
+@media(max-width:800px){
+ .poster .header-inner nav a{display:block}
+ .poster .header-inner>.micro,.poster summary small{display:none}
+ .poster .header-inner nav{gap:11px}
+ .poster .cover{padding-top:94px}
+ .poster .byline,.poster .cover-copy{align-items:stretch;flex-direction:column}
+ .poster h1{font-size:19vw;line-height:.95;margin-top:20px}
+ .poster h1 i{display:block;text-align:right}
+ .poster .hero-signal{mask-image:linear-gradient(transparent 32%,black 49%,black 62%,transparent 76%)}
+ .poster .hero-signal svg{top:39%;height:35%}
+ .poster .cover-copy{padding:clamp(190px,26svh,350px) 0 20px}
+ .poster .spread{display:block}
+ .poster .viewer{margin-bottom:28px}
+ .poster summary:after{margin-left:auto}
+}

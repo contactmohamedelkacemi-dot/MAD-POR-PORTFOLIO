@@ -1,0 +1,20 @@
+.press .pocket{position:relative;width:95%;margin:auto;container-type:inline-size;color:var(--blue)}
+.pocket button,.pocket-label{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;font:bold 4cqw/1 monospace}
+.pocket button{width:12%;aspect-ratio:1;border-radius:50%;color:var(--paper);touch-action:manipulation}
+.pocket button:focus-visible{outline:3px solid var(--blue)}
+.pocket :is(.back,.forward){top:74.2%;font-size:3cqw;color:var(--paper);width:15%}
+.pocket .back{left:17.7%}
+.pocket .forward{left:32.7%}
+.pocket :is(.key-a,.key-b){width:10.1%;box-shadow:0 3px 0 var(--blue);border:2px solid var(--paper)}
+.pocket .key-a{left:77%;top:68%;background:var(--blue)}
+.pocket .key-b{left:63.7%;top:73.5%;background:var(--blue)}
+.pocket button:active{translate:0 2px;box-shadow:none}
+.pocket-label{left:50%;top:85%;font-size:2.6cqw;text-transform:uppercase;letter-spacing:.05em}
+.power-led{filter:drop-shadow(0 0 4px var(--yellow))}
+@media(prefers-reduced-motion:no-preference){
+ .pocket-content{animation:boot-screen .28s ease-out;transform-origin:223px 162px}
+ .power-led{animation:led-glow 2.4s ease-in-out infinite alternate}
+}
+@keyframes boot-screen{from{scale:1 .03;opacity:.4}to{scale:1 1;opacity:1}}
+@keyframes led-glow{to{opacity:.58}}
+@media(max-width:760px){.press .pocket{width:100%}.pocket button:after{content:"";position:absolute;width:44px;height:44px}}

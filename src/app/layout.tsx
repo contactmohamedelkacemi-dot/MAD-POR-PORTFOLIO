@@ -1,124 +1,27 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Unbounded } from "next/font/google";
+import type { ReactNode } from "react";
+import { site } from "@/data/site";
+import ConsoleEgg from "@/components/console-egg";
 import "./globals.css";
-import { config } from "@/data/config";
-
-import SiteFrame from "@/components/site-frame";
-import GitHubStars from "@/components/header/github-stars";
-import { Providers } from "@/components/providers";
-import { GoogleAnalytics } from "@next/third-parties/google";
-
-/* Body/base font — Space Grotesk, bound to --font-sans (applied as `font-sans`
- * on <html>). Everything that isn't a heading inherits this. */
-const spaceGroteskSans = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-/* Heading font — Unbounded, bound to --font-display and applied to h1–h6. */
-const unbounded = Unbounded({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
+import "./signal.css";
 
 export const metadata: Metadata = {
-  // pins every relative/OG url to the deployed origin (config.site)
-  metadataBase: new URL(config.site),
-  alternates: { canonical: "./" },
-  title: config.title,
-  description: config.description.long,
-  keywords: config.keywords,
-  authors: [{ name: config.author }],
+  metadataBase: new URL(site.url),
+  title: `${site.name} — ${site.role}`,
+  description: `${site.name} (Mad) builds modern web applications, business websites, dashboards, APIs, and digital products in Morocco.`,
+  alternates: { canonical: site.url },
   openGraph: {
-    siteName: "Mohamed El Kacemi",
-    locale: "en_US",
-    title: config.title,
-    description: config.description.short,
-    url: config.site,
-    images: [
-      {
-        url: config.ogImg,
-        width: 1200,
-        height: 630,
-        alt: "Mohamed El Kacemi — Junior Full Stack Developer",
-      },
-    ],
+    title: `${site.name} — ${site.role}`,
+    description: site.intro,
+    url: site.url,
+    siteName: site.name,
     type: "website",
+    images: [{ url: "/og.svg", width: 1200, height: 630, alt: "Mad — Mohamed El Kacemi" }]
   },
-  twitter: {
-    card: "summary_large_image",
-    title: config.title,
-    description: config.description.short,
-    images: [config.ogImg],
-  },
-  icons: { icon: [{ url: "/icon.png?v=11", type: "image/png" }], apple: [{ url: "/icon.png?v=11" }] },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true }
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html
-      lang="en"
-      className={[
-        spaceGroteskSans.variable,
-        unbounded.variable,
-        "font-sans",
-      ].join(" ")}
-      suppressHydrationWarning
-    >
-      <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "WebSite",
-                  "@id": `${config.site}/#website`,
-                  url: config.site,
-                  name: "Mohamed El Kacemi",
-                  description: config.description.short,
-                  publisher: { "@id": `${config.site}/#person` },
-                },
-                {
-                  "@type": "Person",
-                  "@id": `${config.site}/#person`,
-                  name: config.author,
-                  alternateName: "Mad",
-                  url: config.site,
-                  email: config.email,
-                  jobTitle: "Full-Stack Web Developer",
-                  description: config.description.short,
-                  sameAs: [
-                    config.social.linkedin,
-                    config.social.github,
-                    config.social.twitter,
-                    config.social.instagram,
-                  ],
-                },
-              ],
-            }),
-          }}
-        />
-        <Providers>
-          <SiteFrame githubStars={<GitHubStars className="mr-4" />}>
-            {children}
-          </SiteFrame>
-        </Providers>
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-        )}
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return <html lang="en"><body><ConsoleEgg />{children}</body></html>;
 }

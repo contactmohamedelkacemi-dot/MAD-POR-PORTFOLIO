@@ -1,0 +1,16 @@
+.press.lost{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
+.lost main{display:grid;grid-template-columns:55% 45%;align-items:center;row-gap:36px;padding-block:36px}
+.press.lost h1{font-size:min(12vw,200px);align-self:end}
+.press.lost .arch-print{grid-area:1/2/3;animation:none;margin:0}
+.lost-links{display:flex;gap:12px;align-self:start;font:bold 16px Arial}
+@media(prefers-reduced-motion:no-preference){
+  .lost-cursor{animation:lost-blink 1s steps(2,jump-none) infinite}
+  @keyframes lost-blink{to{opacity:0}}
+}
+@media(max-width:720px){
+  .lost main{grid-template-columns:100%;justify-items:center;row-gap:20px;text-align:center;padding-block:20px}
+  .press.lost h1{font-size:19vw}
+  .press.lost .arch-print{grid-area:auto;width:min(68vw,32svh);margin:auto}
+  .lost-links{font-size:14px;flex-wrap:wrap;justify-content:center}
+  .lost-links .round-link{padding:12px}
+}
